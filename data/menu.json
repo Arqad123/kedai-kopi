@@ -1,0 +1,42 @@
+[
+  {
+    "kode": "K01",
+    "nama": "Kopi Susu Gula Aren",
+    "harga": 22000
+  },
+  {
+    "kode": "K02",
+    "nama": "Americano",
+    "harga": 20000
+  },
+  {
+    "kode": "K03",
+    "nama": "Cappuccino",
+    "harga": 27000
+  },
+  {
+    "kode": "K04",
+    "nama": "V60 Toraja",
+    "harga": 30000
+  },
+  {
+    "kode": "N01",
+    "nama": "Teh Tarik",
+    "harga": 18000
+  },
+  {
+    "kode": "N02",
+    "nama": "Coklat",
+    "harga": 24000
+  },
+  {
+    "kode": "M01",
+    "nama": "Roti Bakar",
+    "harga": 20000
+  },
+  {
+    "kode": "M02",
+    "nama": "Pisang Epe",
+    "harga": 15000
+  }
+]
