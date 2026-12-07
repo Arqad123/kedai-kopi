@@ -5,6 +5,7 @@ const menu = require('./data/menu.json');
 const { simpan, daftar, ambil, BUCKET } = require('./lib/storage');
 
 const app = express();
+require('./lib/auth')(app, { brand: 'Kedai Kopi Tepi Kanal', warna: '#7c4a1e', slogan: 'Kopi lokal Toraja dan Kalosi, diseduh pelan-pelan.', loginBg: '', aksi: {'/simpan':'Menyimpan transaksi'} });
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(__dirname + '/public'));
 const PORT = process.env.KASIR_PORT || 3003;
@@ -18,7 +19,7 @@ function halaman(isi, aktif, pesan = '') {
   <title>Kedai Kopi Tepi Kanal</title><link rel="stylesheet" href="/style.css"></head><body>
   <div class="bar"><div><b>Kedai Kopi Tepi Kanal</b> &middot; Kasir <code>${esc(REPLIKA)}</code></div>
   <nav><a href="/" class="${aktif === 'baru' ? 'on' : ''}">Pesanan</a><a href="/riwayat" class="${aktif === 'riwayat' ? 'on' : ''}">Riwayat</a></nav></div>
-  ${pesan}${isi}</body></html>`;
+  ${aktif === 'baru' ? `<section class="hero"><div class="hin"><div><h2>Ngopi di Tepi Kanal</h2><p>Kopi lokal Toraja dan Kalosi, diseduh pelan-pelan.</p><div class="chips"><span>Buka 10.00&ndash;24.00</span><span>WiFi gratis</span><span>Live music Sabtu</span></div></div><svg viewBox="0 0 150 150"><path d="M25 45h85v45a40 40 0 0 1-40 40h-5a40 40 0 0 1-40-40z"/><path d="M110 55h10a18 18 0 0 1 0 36h-12" fill="none" stroke="#fff" stroke-width="8"/><path d="M50 15c-8 10 8 14 0 24M75 15c-8 10 8 14 0 24" stroke="#fff" stroke-width="5" fill="none"/></svg></div></section>` : ''}${pesan}${isi}</body></html>`;
 }
 
 app.get('/', (req, res) => {
